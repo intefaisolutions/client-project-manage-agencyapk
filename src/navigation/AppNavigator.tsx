@@ -6,8 +6,22 @@ import { RootStackParamList } from './types';
 import LoginScreen from '../screens/auth/LoginScreen';
 import OtpScreen from '../screens/auth/OtpScreen';
 import DashboardScreen from '../screens/dashboard/DashboardScreen';
+import AgencyProfileScreen from '../screens/profile/AgencyProfileScreen';
+import GeneralSettingsScreen from '../screens/settings/GeneralSettingsScreen';
+import DepartmentsScreen from '../screens/departments/DepartmentsScreen';
+import ServiceCategoriesScreen from '../screens/service-categories/ServiceCategoriesScreen';
+import ServiceMasterScreen from '../screens/service-master/ServiceMasterScreen';
+import CommunicationScreen from '../screens/communication/CommunicationScreen';
+import ChatRoomScreen from '../screens/communication/ChatRoomScreen';
+import GroupManagementScreen from '../screens/communication/GroupManagementScreen';
+import ClientsScreen from '../screens/clients/ClientsScreen';
+import FinanceScreen from '../screens/finance/FinanceScreen';
+import RolesPermissionsScreen from '../screens/settings/RolesPermissionsScreen';
+import PortfolioManagementScreen from '../screens/settings/PortfolioManagementScreen';
+import SettingsHubScreen from '../screens/settings/SettingsHubScreen';
+import { PlaceholderScreen } from '../screens/placeholder/PlaceholderScreen';
 import { getSession } from '../storage/session';
-import { COLORS } from '../constants/colors';
+import { COLORS } from '../constants/theme';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -47,9 +61,39 @@ export default function AppNavigator() {
           headerShown: false,
           animation: 'slide_from_right',
         }}>
+        {/* ─── Authentication Screens ─────────────────────────────────── */}
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="Otp" component={OtpScreen} />
+
+        {/* ─── Functional Core Screens ────────────────────────────────── */}
         <Stack.Screen name="Dashboard" component={DashboardScreen} />
+
+        {/* ─── Fully Integrated Modules ──────────────────────────────── */}
+        <Stack.Screen name="AgencyProfile" component={AgencyProfileScreen} />
+
+        <Stack.Screen name="GeneralSettings" component={GeneralSettingsScreen} />
+
+        <Stack.Screen name="DepartmentManagement" component={DepartmentsScreen} />
+
+        <Stack.Screen name="ServiceCategories" component={ServiceCategoriesScreen} />
+
+        <Stack.Screen name="ServiceMaster" component={ServiceMasterScreen} />
+
+        {/* ─── Communication (Chat & Messaging) ───────────────────────── */}
+        <Stack.Screen name="Communication" component={CommunicationScreen} />
+        <Stack.Screen name="ChatRoom" component={ChatRoomScreen} />
+        <Stack.Screen name="GroupManagement" component={GroupManagementScreen} />
+
+        {/* ─── Core Operations Modules ────────────────────────────────── */}
+        <Stack.Screen name="Clients" component={ClientsScreen} />
+
+        {/* ─── Finance & Costing (4 Sub-views) ─────────────────────────── */}
+        <Stack.Screen name="Finance" component={FinanceScreen} />
+
+        {/* ─── Remaining Settings Modules ─────────────────────────────── */}
+        <Stack.Screen name="RolesPermissions" component={RolesPermissionsScreen} />
+        <Stack.Screen name="PortfolioManagement" component={PortfolioManagementScreen} />
+        <Stack.Screen name="SettingsHub" component={SettingsHubScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

@@ -53,3 +53,12 @@ export const clearSession = async (): Promise<void> => {
     console.error('Failed to clear session:', error);
   }
 };
+
+export const updateSessionUser = async (user: UserProfile): Promise<void> => {
+  try {
+    await AsyncStorage.setItem(STORAGE_KEYS.USER_PROFILE, JSON.stringify(user));
+  } catch (error) {
+    console.error('Failed to update session user:', error);
+  }
+};
+
